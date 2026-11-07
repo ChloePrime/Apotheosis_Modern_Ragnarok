@@ -100,9 +100,9 @@ config="${mod_id}.mixins.json"
     ordering="AFTER"
     side="BOTH"
 [[dependencies.${mod_id}]]
-    modId="gunsmithlib"
+    modId="tacz"
     mandatory=true
     # This version range declares a minimum of the current minecraft version up to but not including the next major version
-    versionRange="[6.0.0,)"
+    versionRange="[1.2.0,)"
     ordering="NONE"
     side="BOTH"
