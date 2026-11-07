@@ -155,10 +155,10 @@ dependencies {
 
         // Apotheosis
         // 神化
-        api "dev.shadowsoffire:Apotheosis:1.21.1-8.6.0"
-        api "dev.shadowsoffire:ApothicAttributes:1.21.1-2.10.0"
-        api "dev.shadowsoffire:Placebo:1.21.1-9.9.2"
-        api "dev.shadowsoffire:ApothicEnchanting:1.21.1-1.6.0"
+        api "dev.shadowsoffire:Apotheosis:1.21.1-8.9.0"
+        api "dev.shadowsoffire:ApothicAttributes:1.21.1-2.11.0"
+        api "dev.shadowsoffire:Placebo:1.21.1-9.9.4"
+        api "dev.shadowsoffire:ApothicEnchanting:1.21.1-1.6.4"
         localRuntime "dev.shadowsoffire:ApothicSpawners:1.21.1-1.4.0"
         localRuntime "dev.shadowsoffire:GatewaysToEternity:1.21.1-5.1.0"
     }
