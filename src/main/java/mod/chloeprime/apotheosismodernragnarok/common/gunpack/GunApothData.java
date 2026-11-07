@@ -1,6 +1,9 @@
 package mod.chloeprime.apotheosismodernragnarok.common.gunpack;
 
 import com.google.common.base.Suppliers;
+import com.google.common.collect.ImmutableMap;
+import dev.shadowsoffire.apotheosis.Apoth;
+import dev.shadowsoffire.apotheosis.Apotheosis;
 import mod.chloeprime.apotheosismodernragnarok.common.internal.EnhancedGunData;
 import mod.chloeprime.gunsmithlib.api.util.GunInfo;
 import mod.chloeprime.gunsmithlib.api.util.Gunsmith;
@@ -44,7 +47,7 @@ public class GunApothData {
      *
      * @since 3.3.0
      */
-    public @Nullable String loot_category_override;
+    private @Nullable String loot_category_override;
 
     /**
      * 该武器禁用的词条
@@ -69,12 +72,38 @@ public class GunApothData {
         return ((EnhancedGunData) gun.index().getGunData()).amr$getApothData();
     }
 
+    public Optional<ResourceLocation> getLootCategoryOverride1211() {
+        return Optional.ofNullable(lootCategoryOverrideId.get());
+    }
+
     public Set<ResourceLocation> getDisabledAffixes() {
         return disabledAffixSet.get();
     }
 
     public Set<ResourceLocation> getDisabledEnchantments() {
         return disabledEnchantmentSet.get();
+    }
+
+    private final Supplier<ResourceLocation> lootCategoryOverrideId = Suppliers.memoize(this::getLootCategoryOverride1211Impl);
+    private static final Supplier<Map<String, ResourceLocation>> LOOT_CATEGORY_REMAP_1211 = Suppliers.memoize(() -> ImmutableMap.<String, ResourceLocation>builder()
+            .put("crossbow", Apoth.LootCategories.BOW.getKey())
+            .put("pickaxe", Apoth.LootCategories.BREAKER.getKey())
+            .put("shovel", Apoth.LootCategories.BREAKER.getKey())
+            .put("heavy_weapon", Apoth.LootCategories.MELEE_WEAPON.getKey())
+            .put("sword", Apoth.LootCategories.MELEE_WEAPON.getKey())
+            .build());
+
+    private @Nullable ResourceLocation getLootCategoryOverride1211Impl() {
+        if (loot_category_override == null) {
+            return null;
+        }
+        var hardcoded = LOOT_CATEGORY_REMAP_1211.get().get(loot_category_override);
+        if (hardcoded != null) {
+            return hardcoded;
+        }
+        return loot_category_override.contains(":")
+                ? ResourceLocation.tryParse(loot_category_override)
+                : ResourceLocation.fromNamespaceAndPath(Apotheosis.MODID, loot_category_override);
     }
 
     private transient final Supplier<Set<ResourceLocation>> disabledAffixSet = Suppliers.memoize(
