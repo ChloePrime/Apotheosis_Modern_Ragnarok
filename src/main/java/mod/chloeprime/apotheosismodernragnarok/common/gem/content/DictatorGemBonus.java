@@ -25,8 +25,8 @@ import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameRules;
-import org.apache.commons.compress.utils.Lists;
 
+import java.util.ArrayList;
 import java.util.Map;
 import java.util.function.Supplier;
 
@@ -66,7 +66,7 @@ public class DictatorGemBonus extends GemBonus implements GunGemBonus {
             return;
         }
         if (victim instanceof LivingEntityAccessor living) {
-            victim.captureDrops(Lists.newArrayList());
+            victim.captureDrops(new ArrayList<>());
             // 生成掉落物
             if (living.callShouldDropLoot() && victim.level().getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)) {
                 DamageSource damageSource = event.getDamageSource(GunDamageSourcePart.NON_ARMOR_PIERCING);
