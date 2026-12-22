@@ -15,6 +15,7 @@ plugins {
     id 'net.minecraftforge.gradle' version '[6.0.53,6.2)'
     id 'org.parchmentmc.librarian.forgegradle' version '1.+'
     id 'maven-publish'
+    id 'dev.mixinmcp.decompile' version '1.7.1'
 }
 
 apply plugin: 'org.spongepowered.mixin'
