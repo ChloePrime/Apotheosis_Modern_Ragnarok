@@ -25,6 +25,7 @@
     "minecraft.MixinMinecraftServer",
     "tacz.EntityKineticBulletAccessor",
     "tacz.MixinAbstractGunItem",
+    "tacz.MixinAbstractGunItemIntrinsics",
     "tacz.MixinEntityKineticBullet",
     "tacz.MixinEntityKineticBulletHigh",
     "tacz.MixinModernKineticGunItem",

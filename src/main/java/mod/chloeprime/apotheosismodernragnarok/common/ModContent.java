@@ -144,6 +144,7 @@ public class ModContent {
         public static final RegistryObject<SoundEvent> EXECUTION = registerSound("execution");
         public static final RegistryObject<SoundEvent> PERFECT_BLOCK = registerSound("perfect_block");
         public static final RegistryObject<SoundEvent> POSTURE_BREAK = registerSound("perfect_block_neutralized_target");
+        public static final RegistryObject<SoundEvent> BACKGROUND_RELOAD = registerSound("background_reload");
 
         private Sounds() {}
     }
@@ -227,6 +228,7 @@ public class ModContent {
         AffixRegistry.INSTANCE.registerCodec(loc("dummy_valued"), DummyValuedAffix.CODEC.get());
         AffixRegistry.INSTANCE.registerCodec(loc("dummy_coefficient"), DummyCoefficientAffix.CODEC.get());
         AffixRegistry.INSTANCE.registerCodec(loc("dummy_special"), DummySpecialAffix.CODEC.get());
+        AffixRegistry.INSTANCE.registerCodec(loc("background_reload"), BackgroundReloadAffix.CODEC.get());
         GemBonus.CODEC.register(PotionWhenShootBonus.ID, PotionWhenShootBonus.CODEC.get());
         GemBonus.CODEC.register(BloodBulletBonus.ID, BloodBulletBonus.CODEC.get());
         GemBonus.CODEC.register(DictatorGemBonus.ID, DictatorGemBonus.CODEC.get());
