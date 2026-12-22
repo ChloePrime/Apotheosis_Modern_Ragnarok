@@ -240,8 +240,8 @@ dependencies {
     }
 
     // 前置
-    implementation(jarJar(fg.deobf('cn.chloeprime.gunsmithlib:gunsmithlib-forge-1.20.1-tacz1.2.0:7.0.1'))) {
-        jarJar.ranged(it, "[7.0.1,)")
+    implementation(jarJar(fg.deobf("cn.chloeprime.gunsmithlib:gunsmithlib-forge-1.20.1-tacz$tacz_version:7.3.0"))) {
+        jarJar.ranged(it, "[7.3.0,)")
     }
 
     implementation fg.deobf('curse.maven:tacz-lesraisins-tactical-equipements-1273094:8652673') // 0.3.0
