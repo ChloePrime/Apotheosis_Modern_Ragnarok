@@ -28,7 +28,6 @@ import mod.chloeprime.apotheosismodernragnarok.common.mob_effects.FreezeEffect;
 import mod.chloeprime.apotheosismodernragnarok.common.mob_effects.TyrannyEffect;
 import mod.chloeprime.apotheosismodernragnarok.data.AMREnchantProvider;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentType;
 import mod.chloeprime.apotheosismodernragnarok.common.mob_effects.VerdantRuinEffect;
 import net.minecraft.core.particles.ParticleType;
@@ -140,6 +139,7 @@ public class ModContent {
         public static final DeferredHolder<SoundEvent, SoundEvent> EXECUTION = registerSound("execution");
         public static final DeferredHolder<SoundEvent, SoundEvent> PERFECT_BLOCK = registerSound("perfect_block");
         public static final DeferredHolder<SoundEvent, SoundEvent> POSTURE_BREAK = registerSound("perfect_block_neutralized_target");
+        public static final DeferredHolder<SoundEvent, SoundEvent> BACKGROUND_RELOAD = registerSound("background_reload");
 
         private Sounds() {}
     }
@@ -197,6 +197,7 @@ public class ModContent {
         AffixRegistry.INSTANCE.registerCodec(loc("dummy_valued"), DummyValuedAffix.CODEC.get());
         AffixRegistry.INSTANCE.registerCodec(loc("dummy_coefficient"), DummyCoefficientAffix.CODEC.get());
         AffixRegistry.INSTANCE.registerCodec(loc("dummy_special"), DummySpecialAffix.CODEC.get());
+        AffixRegistry.INSTANCE.registerCodec(loc("background_reload"), BackgroundReloadAffix.CODEC.get());
         GemBonus.CODEC.register(PotionWhenShootBonus.ID, PotionWhenShootBonus.CODEC.get());
         GemBonus.CODEC.register(BloodBulletBonus.ID, BloodBulletBonus.CODEC.get());
         GemBonus.CODEC.register(DictatorGemBonus.ID, DictatorGemBonus.CODEC.get());
@@ -256,6 +257,17 @@ public class ModContent {
                         .build();
             }
         }
+        public static class ItemComponents {
+            private static final DeferredRegister<DataComponentType<?>> REGISTRY = DeferredRegister.create(BuiltInRegistries.DATA_COMPONENT_TYPE, MOD_ID);
+
+            public static final Supplier<DataComponentType<Long>> BACKGROUND_RELOAD_ETA = REGISTRY.register(
+                    "background_reload_eta",
+                    () -> DataComponentType
+                            .<Long>builder()
+                            .persistent(Codec.LONG)
+                            .build());
+        }
+
 
         public static class EnchantmentEffectComponents {
             private static final DeferredRegister<DataComponentType<?>> REGISTRY = DeferredRegister.create(BuiltInRegistries.ENCHANTMENT_EFFECT_COMPONENT_TYPE, MOD_ID);
@@ -309,6 +321,7 @@ public class ModContent {
         public static void init(IEventBus bus) {
             LootFunctions.REGISTRY.register(bus);
             DataAttachments.REGISTRY.register(bus);
+            ItemComponents.REGISTRY.register(bus);
             EnchantmentEffectComponents.REGISTRY.register(bus);
             EnchantmentValueTypes.REGISTRY.register(bus);
             ExtraLootCategories.DFR.register(bus);

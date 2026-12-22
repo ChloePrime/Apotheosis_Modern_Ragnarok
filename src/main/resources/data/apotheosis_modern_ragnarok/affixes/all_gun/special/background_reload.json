@@ -1,0 +1,37 @@
+{
+  "type": "apotheosis_modern_ragnarok:background_reload",
+  "definition": {
+    "affix_type": "ability",
+    "exclusive_set": [],
+    "weights": {
+      "quality": 0.1,
+      "weight": 25
+    }
+  },
+  "types": [
+    "apotheosis_modern_ragnarok:shotgun",
+    "apotheosis_modern_ragnarok:full_auto",
+    "apotheosis_modern_ragnarok:semi_auto",
+    "apotheosis_modern_ragnarok:bolt_action"
+  ],
+  "values": {
+    "apotheosis:epic": {
+      "_comment": "7.5-10s",
+      "min": 200,
+      "steps": 50,
+      "step": -1
+    },
+    "apotheosis:mythic": {
+      "_comment": "3-5s",
+      "min": 100,
+      "steps": 40,
+      "step": -1
+    },
+    "apotheosis_modern_ragnarok:ancient": {
+      "_comment": "光速装填",
+      "min": 2,
+      "steps": 4,
+      "step": 1
+    }
+  }
+}

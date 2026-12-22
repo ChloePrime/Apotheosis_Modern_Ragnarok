@@ -181,5 +181,14 @@
         "attenuation_distance": 16
       }
     ]
+  },
+  "background_reload": {
+    "subtitle": "subtitles.apotheosis_modern_ragnarok.background_reload",
+    "sounds": [
+      {
+        "name": "apotheosis_modern_ragnarok:shotgun_reload",
+        "attenuation_distance": 16
+      }
+    ]
   }
 }

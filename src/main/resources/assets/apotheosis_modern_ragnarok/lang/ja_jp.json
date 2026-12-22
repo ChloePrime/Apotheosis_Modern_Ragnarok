@@ -11,6 +11,7 @@
 "subtitles.apotheosis_modern_ragnarok.execution": "処刑",
 "subtitles.apotheosis_modern_ragnarok.perfect_block": "パーフェクトブロック",
 "subtitles.apotheosis_modern_ragnarok.perfect_block_neutralized_target": "姿勢崩し",
+"subtitles.apotheosis_modern_ragnarok.background_reload": "自動装填",
 "item.apotheosis_modern_ragnarok.izanagi_object": "イザナギのオブジェクト",
   "attribute.name.apotheosis_modern_ragnarok.posture": "姿勢カウンター",
   "attribute.name.apotheosis_modern_ragnarok.posture.desc": "姿勢カウンター（0〜1）。内部処理用。修飾子は追加しないでください。",
@@ -90,6 +91,10 @@
   "affix.apotheosis_modern_ragnarok:all_gun/special/head_explode": "頭部爆散",
   "affix.apotheosis_modern_ragnarok:all_gun/special/head_explode.suffix": "(頭部爆発)",
   "affix.apotheosis_modern_ragnarok:all_gun/special/head_explode.desc": "ヘッドショット時、対象の周囲の敵に元ダメージの %s を与える",
+
+  "affix.apotheosis_modern_ragnarok:all_gun/special/background_reload": "安心",
+  "affix.apotheosis_modern_ragnarok:all_gun/special/background_reload.suffix": "(自動装填ホルスター)",
+  "affix.apotheosis_modern_ragnarok:all_gun/special/background_reload.desc": "銃器はインベントリ内で %s 秒後に自動的に装填される。",
 
 
 

@@ -11,6 +11,7 @@
   "subtitles.apotheosis_modern_ragnarok.execution": "Unit Executed",
   "subtitles.apotheosis_modern_ragnarok.perfect_block": "Perfect Blocking",
   "subtitles.apotheosis_modern_ragnarok.perfect_block_neutralized_target": "Posture Break",
+  "subtitles.apotheosis_modern_ragnarok.background_reload": "Auto-Reloading",
   "item.apotheosis_modern_ragnarok.izanagi_object": "Izanagi Object",
   "attribute.name.apotheosis_modern_ragnarok.posture": "Posture Counter",
   "attribute.name.apotheosis_modern_ragnarok.posture.desc": "Posture counter (0-1). Internal use only, don't add modifiers!",
@@ -90,6 +91,10 @@
   "affix.apotheosis_modern_ragnarok:all_gun/special/head_explode": "Headache",
   "affix.apotheosis_modern_ragnarok:all_gun/special/head_explode.suffix": "(Head Exploding)",
   "affix.apotheosis_modern_ragnarok:all_gun/special/head_explode.desc": "Headshot will damage enemies nearby the target by %s of original damage",
+
+  "affix.apotheosis_modern_ragnarok:all_gun/special/background_reload": "Worry-Free",
+  "affix.apotheosis_modern_ragnarok:all_gun/special/background_reload.suffix": "(Auto-Loading Holster)",
+  "affix.apotheosis_modern_ragnarok:all_gun/special/background_reload.desc": "The weapon automatically reloads while in inventory after %s seconds.",
 
 
 

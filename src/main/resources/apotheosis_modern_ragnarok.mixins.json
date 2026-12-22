@@ -24,6 +24,7 @@
     "minecraft.MixinLivingEntity",
     "tacz.EntityKineticBulletAccessor",
     "tacz.MixinAbstractGunItem",
+    "tacz.MixinAbstractGunItemIntrinsics",
     "tacz.MixinEntityKineticBullet",
     "tacz.MixinModernKineticGunItem",
     "tacz.MixinModernKineticGunScriptAPI",
