@@ -152,7 +152,7 @@ dependencies {
     ;// Dependencies
     {
         // TaCZ
-        api jarJar("cn.chloeprime.gunsmithlib:gunsmithlib-neoforge-1.21.1-tacz1.2.0:7.0.1")
+        api jarJar("cn.chloeprime.gunsmithlib:gunsmithlib-neoforge-1.21.1-tacz$tacz_version:7.3.0")
 
         // Apotheosis
         // 神化
