@@ -126,6 +126,11 @@ public class BackgroundReloadAffix extends AbstractValuedAffix implements GunAff
         if (delay < 0) {
             return;
         }
+        // 如果主手持有该武器且带有当前类型的词条，那么跳过装填，直接刷新装填时间。
+        if (stack == player.getMainHandItem()) {
+            setRefillTime(stack, now + delay);
+            return;
+        }
         // 检查时候是否未到
         if (now < getRefillTime(stack)) {
             return;
@@ -174,8 +179,6 @@ public class BackgroundReloadAffix extends AbstractValuedAffix implements GunAff
         if (event.getEntity() == null || event.getEntity().level().isClientSide()) {
             return;
         }
-        // 清空拔出枪械的自动装填时间
-        clearRefillTime(event.getCurrentGunItem());
 
         var prevGun = event.getPreviousGunItem();
         if (IGun.getIGunOrNull(prevGun) == null) {
@@ -188,13 +191,18 @@ public class BackgroundReloadAffix extends AbstractValuedAffix implements GunAff
         if (now < 0) {
             return;
         }
+        var any = new boolean[]{false};
         AffixHelper.getAffixes(prevGun).forEach((holder, instance) -> {
             if (!(holder.getOptional().orElse(null) instanceof BackgroundReloadAffix affix)) {
                 return;
             }
             int delay = (int) Math.round(affix.getValue(prevGun, instance));
             setRefillTime(prevGun, now + delay);
+            any[0] = true;
         });
+        if (!any[0]) {
+            clearRefillTime(prevGun);
+        }
     }
 
     private static long getRefillTime(ItemStack stack) {
