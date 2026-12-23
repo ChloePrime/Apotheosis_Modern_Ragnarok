@@ -28,10 +28,10 @@
       "step": -1
     },
     "apotheosis_modern_ragnarok:ancient": {
-      "_comment": "光速装填",
-      "min": 2,
-      "steps": 4,
-      "step": 1
+      "_comment": "1.5-1s",
+      "min": 30,
+      "steps": 10,
+      "step": -1
     }
   }
 }
