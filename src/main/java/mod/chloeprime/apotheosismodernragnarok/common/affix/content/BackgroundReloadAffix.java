@@ -14,11 +14,11 @@ import dev.shadowsoffire.apotheosis.adventure.loot.LootCategory;
 import dev.shadowsoffire.apotheosis.adventure.loot.LootRarity;
 import dev.shadowsoffire.apotheosis.adventure.socket.gem.bonus.GemBonus;
 import dev.shadowsoffire.placebo.util.StepFunction;
+import mod.chloeprime.apotheosismodernragnarok.ApotheosisModernRagnarok;
 import mod.chloeprime.apotheosismodernragnarok.common.ModContent;
 import mod.chloeprime.apotheosismodernragnarok.common.affix.framework.AbstractAffix;
 import mod.chloeprime.apotheosismodernragnarok.common.affix.framework.AbstractValuedAffix;
 import mod.chloeprime.apotheosismodernragnarok.common.affix.framework.GunAffix;
-import mod.chloeprime.gunsmithlib.GunsmithLib;
 import mod.chloeprime.gunsmithlib.api.util.GunInfo;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -49,7 +49,7 @@ import java.util.function.Supplier;
 @Mod.EventBusSubscriber
 public class BackgroundReloadAffix extends AbstractValuedAffix implements GunAffix {
     public static final int TICK_PERIOD = 10;
-    public static final String DATA_KEY = GunsmithLib.loc("background_reload_eta").toString();
+    public static final String DATA_KEY = ApotheosisModernRagnarok.loc("background_reload_eta").toString();
 
     public static final Supplier<Codec<BackgroundReloadAffix>> CODEC = Suppliers.memoize(() -> RecordCodecBuilder.create(builder -> builder
             .group(
@@ -120,6 +120,11 @@ public class BackgroundReloadAffix extends AbstractValuedAffix implements GunAff
         if (delay < 0) {
             return;
         }
+        // 如果主手持有该武器且带有当前类型的词条，那么跳过装填，直接刷新装填时间。
+        if (stack == player.getMainHandItem()) {
+            setRefillTime(stack, now + delay);
+            return;
+        }
         // 检查时候是否未到
         if (now < getRefillTime(stack)) {
             return;
@@ -168,8 +173,6 @@ public class BackgroundReloadAffix extends AbstractValuedAffix implements GunAff
         if (event.getEntity() == null || event.getEntity().level().isClientSide()) {
             return;
         }
-        // 清空拔出枪械的自动装填时间
-        clearRefillTime(event.getCurrentGunItem());
 
         var prevGun = event.getPreviousGunItem();
         if (IGun.getIGunOrNull(prevGun) == null) {
@@ -182,13 +185,18 @@ public class BackgroundReloadAffix extends AbstractValuedAffix implements GunAff
         if (now < 0) {
             return;
         }
+        var any = new boolean[]{false};
         AffixHelper.getAffixes(prevGun).forEach((holder, instance) -> {
             if (!(holder.getOptional().orElse(null) instanceof BackgroundReloadAffix affix)) {
                 return;
             }
             int delay = (int) Math.round(affix.getValue(prevGun, instance));
             setRefillTime(prevGun, now + delay);
+            any[0] = true;
         });
+        if (!any[0]) {
+            clearRefillTime(prevGun);
+        }
     }
 
     private static long getRefillTime(ItemStack stack) {
