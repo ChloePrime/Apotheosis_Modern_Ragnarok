@@ -126,7 +126,7 @@ repositories {
                 },
                 maven {
                     name = "Chloe Maven (Snapshot)"
-                    url = "https://maven.chloeprime.cn:4080/snapshot/"
+                    url = "https://maven.chloeprime.cn:4080/snapshots/"
                 },
         )
         filter {
@@ -152,7 +152,7 @@ dependencies {
     ;// Dependencies
     {
         // TaCZ
-        api jarJar("cn.chloeprime.gunsmithlib:gunsmithlib-neoforge-1.21.1-tacz$tacz_version:7.5.0")
+        api jarJar("cn.chloeprime.gunsmithlib:gunsmithlib-neoforge-1.21.1-tacz$tacz_version:7.5.1-alpha.1")
 
         // Apotheosis
         // 神化
