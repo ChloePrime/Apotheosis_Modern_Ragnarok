@@ -1,0 +1,42 @@
+{
+    "anvil_cost": 1,
+    "description": {
+        "translate": "enchantment.apotheosis_modern_ragnarok.ergonomic"
+    },
+    "effects": {
+        "minecraft:attributes": [
+            {
+                "amount": {
+                    "type": "apotheosis_modern_ragnarok:nashorn_javascript",
+                    "code": "2.0 * level / (30 + level)"
+                },
+                "attribute": "gunsmithlib:ergonomics",
+                "id": "apotheosis_modern_ragnarok:enchantment.ergonomic",
+                "operation": "add_multiplied_base"
+            },
+            {
+                "amount": {
+                    "type": "apotheosis_modern_ragnarok:nashorn_javascript",
+                    "code": "1.2 * level / (30 + level)"
+                },
+                "attribute": "gunsmithlib:ads_speed",
+                "id": "apotheosis_modern_ragnarok:enchantment.ergonomic",
+                "operation": "add_multiplied_base"
+            }
+        ]
+    },
+    "max_cost": {
+        "base": 55,
+        "per_level_above_first": 25
+    },
+    "max_level": 6,
+    "min_cost": {
+        "base": 5,
+        "per_level_above_first": 10
+    },
+    "slots": [
+        "mainhand"
+    ],
+    "supported_items": "tacz:modern_kinetic_gun",
+    "weight": 10
+}

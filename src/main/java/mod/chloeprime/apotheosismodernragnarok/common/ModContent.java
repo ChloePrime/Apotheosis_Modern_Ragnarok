@@ -177,6 +177,7 @@ public class ModContent {
         public static final ResourceKey<Enchantment> LAST_STAND = ResourceKey.create(Registries.ENCHANTMENT, loc("last_stand"));
         public static final ResourceKey<Enchantment> PROJECTION_MAGIC = ResourceKey.create(Registries.ENCHANTMENT, loc("projection_magic"));
         public static final ResourceKey<Enchantment> PERFECT_BLOCK = ResourceKey.create(Registries.ENCHANTMENT, loc("perfect_block"));
+        public static final ResourceKey<Enchantment> ERGONOMIC = ResourceKey.create(Registries.ENCHANTMENT, loc("ergonomic"));
     }
 
     public static final class LootFunctions {

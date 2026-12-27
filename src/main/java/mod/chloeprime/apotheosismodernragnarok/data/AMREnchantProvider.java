@@ -96,6 +96,11 @@ public class AMREnchantProvider {
                 .withCustomName(c -> c.withStyle(ChatFormatting.DARK_GREEN))
                 .withSpecialEffect(PERFECT_BLOCK_TIME_WINDOW.get(), new AddValue(LevelBasedValue.perLevel(2, 1)))
         );
+        register(ERGONOMIC, Enchantment
+                .enchantment(definition(ALL_GUNS, 10, 6, dynamicCost(5, 10), dynamicCost(55, 25), 1, EquipmentSlotGroup.MAINHAND))
+                .withEffect(EnchantmentEffectComponents.ATTRIBUTES, modifier("ergonomic", GunAttributes.ERGONOMICS, javascript("2.0 * level / (30 + level)"), ADD_MULTIPLIED_BASE))
+                .withEffect(EnchantmentEffectComponents.ATTRIBUTES, modifier("ergonomic", GunAttributes.ADS_SPEED, javascript("1.2 * level / (30 + level)"), ADD_MULTIPLIED_BASE))
+        );
     }
 
     private static void register(ResourceKey<Enchantment> key, Builder builder) {
@@ -142,7 +147,8 @@ public class AMREnchantProvider {
                     PROJECTION_MAGIC,
                     RIPTIDE_WARHEAD,
                     STABILITY,
-                    SURVIVAL_INSTINCT);
+                    SURVIVAL_INSTINCT,
+                    ERGONOMIC);
             var excludeSet = Set.of(excludes);
 
             for (var ench : all) {
