@@ -22,6 +22,8 @@
   "death.attack.apotheosis_modern_ragnarok.verdant_ruin.item": "%1$s fade away verdantly by %2$s's %3$s",
   "enchantment.apotheosis_modern_ragnarok.stability": "Stability",
   "enchantment.apotheosis_modern_ragnarok.stability.desc": "Reduces recoil",
+  "enchantment.apotheosis_modern_ragnarok.ergonomic": "Ergonomic",
+  "enchantment.apotheosis_modern_ragnarok.ergonomic.desc": "Match-grade tuned! Increases draw & put away speed and ADS speed",
   "enchantment.apotheosis_modern_ragnarok.emergency_protector": "Emergency Protector",
   "enchantment.apotheosis_modern_ragnarok.emergency_protector.desc": "Increases armor value when placed on offhand",
   "enchantment.apotheosis_modern_ragnarok.riptide_warhead": "Riptide Warhead",
