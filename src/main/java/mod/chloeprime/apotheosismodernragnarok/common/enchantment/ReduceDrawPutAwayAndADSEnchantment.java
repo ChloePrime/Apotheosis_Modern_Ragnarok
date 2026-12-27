@@ -16,7 +16,7 @@ public class ReduceDrawPutAwayAndADSEnchantment extends AttributedGunEnchantment
     public static final UUID MODIFIER_ID = UUID.fromString("c9bad604-573f-4b1d-9cf4-75c2c1c574ea");
 
     public static AttributeModifier createModifier(double amount) {
-        return new AttributeModifier(MODIFIER_ID, "Ergonomic Enchantment", amount, AttributeModifier.Operation.MULTIPLY_TOTAL);
+        return new AttributeModifier(MODIFIER_ID, "Ergonomic Enchantment", amount, AttributeModifier.Operation.MULTIPLY_BASE);
     }
 
     public ReduceDrawPutAwayAndADSEnchantment() {
