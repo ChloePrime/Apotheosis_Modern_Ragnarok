@@ -177,6 +177,7 @@ public class ModContent {
         public static final RegistryObject<Enchantment> LAST_STAND = REGISTRY.register("last_stand", LastStandEnchantment::new);
         public static final RegistryObject<Enchantment> PROJECTION_MAGIC = REGISTRY.register("projection_magic", ProjectionMagicEnchantment::new);
         public static final RegistryObject<Enchantment> PERFECT_BLOCK = REGISTRY.register("perfect_block", PerfectBlockEnchantment::new);
+        public static final RegistryObject<Enchantment> ERGONOMIC = REGISTRY.register("ergonomic", ReduceDrawPutAwayAndADSEnchantment::new);
     }
 
     public static final class LootFunctions {
