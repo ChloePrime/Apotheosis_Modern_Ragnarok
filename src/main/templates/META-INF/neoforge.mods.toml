@@ -107,10 +107,10 @@ config="${mod_id}.mixins.json"
     ordering="NONE"
     side="BOTH"
 
-[[dependencies.apotheosis_modern_ragnarok]]
+[[dependencies.${mod_id}]]
     modId="gunsmithlib" # JarJared
     mandatory=true
     # This version range declares a minimum of the current minecraft version up to but not including the next major version
-    versionRange="[7.5,)"
+    versionRange="[7.5.1,)"
     ordering="NONE"
     side="BOTH"
